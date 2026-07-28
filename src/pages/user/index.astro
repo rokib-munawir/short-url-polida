@@ -21,6 +21,18 @@ const sidebarMinimized =
 const initialUsers = await getAllUsers();
 ---
 
-<Layout title="Manajemen User | Politeknik Darussalam Blokagung">
+<Layout title="Manajemen User | Politeknik Darussalam Blokagung"
+  description="Portal Manajemen User Politeknik Darussalam Blokagung"
+  keywords="Manajemen User Ringkas Politeknik Darussalam Blokagung"
+  author="Politeknik Darussalam Blokagung"
+  ogTitle="Manajemen User Ringkas Politeknik Darussalam Blokagung"
+  ogDescription="Portal Manajemen User Politeknik Darussalam Blokagung"
+  ogImage="/og.png"
+  ogUrl={Astro.url.pathname}
+  image="/og.png"
+  twitterTitle="Manajemen User Ringkas Politeknik Darussalam Blokagung"
+  twitterDescription="Manajemen User Ringkas Politeknik Darussalam Blokagung"
+  twitterImage="/og.png"
+>
   <UserPage client:load initialMinimized={sidebarMinimized} initialUsers={initialUsers} userRole={(session.user as any).role ?? "User"} />
 </Layout>

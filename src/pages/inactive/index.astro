@@ -5,7 +5,19 @@ import InactiveComponent from '../../components/ui/inactive';
 export const prerender = false;
 ---
 
-<Layout title="URL Inactive | Ringkas URL Polida">
+<Layout title="URL Inactive | Ringkas URL Polida"
+  description="URL Inactive"
+  keywords="URL Inactive"
+  author="Politeknik Darussalam Blokagung"
+  ogTitle="URL Inactive"
+  ogDescription="URL Inactive"
+  ogImage="/og.png"
+  ogUrl={Astro.url.pathname}
+  image="/og.png"
+  twitterTitle="URL Inactive"
+  twitterDescription="URL Inactive"
+  twitterImage="/og.png"
+>
   <main>
     <InactiveComponent client:load />
   </main>

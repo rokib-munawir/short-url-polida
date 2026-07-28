@@ -25,7 +25,19 @@ const monthlyStats = await getMonthlyStats();
 const userRole = session.user.role;
 ---
 
-<Layout title="Dashboard | Politeknik Darussalam Blokagung">
+<Layout title="Dashboard | Politeknik Darussalam Blokagung"
+  description="Portal Dashboard Politeknik Darussalam Blokagung"
+  keywords="Dashboard Politeknik Darussalam Blokagung"
+  author="Politeknik Darussalam Blokagung"
+  ogTitle="Dashboard Politeknik Darussalam Blokagung"
+  ogDescription="Portal Dashboard Politeknik Darussalam Blokagung"
+  ogImage="/og.png"
+  ogUrl={Astro.url.pathname}
+  image="/og.png"
+  twitterTitle="Dashboard Politeknik Darussalam Blokagung"
+  twitterDescription="Portal Dashboard Politeknik Darussalam Blokagung"
+  twitterImage="/og.png"
+>
   <Dashboard 
     client:load 
     initialMinimized={sidebarMinimized} 

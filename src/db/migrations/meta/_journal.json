@@ -36,6 +36,13 @@
       "when": 1774665158314,
       "tag": "0004_parched_christian_walker",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1777782359217,
+      "tag": "0005_slow_fixer",
+      "breakpoints": true
     }
   ]
 }

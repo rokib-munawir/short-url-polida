@@ -21,7 +21,20 @@ const initialUrls = await getAllUrls();
 const userRole = session.user.role;
 ---
 
-<Layout>
+<Layout
+  title="Daftar URL | Politeknik Darussalam Blokagung"
+  description="Portal Daftar URL Politeknik Darussalam Blokagung"
+  keywords="Daftar URL Ringkas Politeknik Darussalam Blokagung"
+  author="Politeknik Darussalam Blokagung"
+  ogTitle="Daftar URL Ringkas Politeknik Darussalam Blokagung"
+  ogDescription="Portal Daftar URL Politeknik Darussalam Blokagung"
+  ogImage="/og.png"
+  ogUrl={Astro.url.pathname}
+  image="/og.png"
+  twitterTitle="Daftar URL Politeknik Darussalam Blokagung"
+  twitterDescription="Portal Daftar URL Politeknik Darussalam Blokagung"
+  twitterImage="/og.png"
+>
     <List 
         client:only="react" 
         initialMinimized={sidebarMinimized} 

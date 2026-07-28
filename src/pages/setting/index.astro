@@ -22,7 +22,19 @@ const user = session.user;
 const sessions = await getUserSessions(user.id);
 ---
 
-<Layout title="Pengaturan | Politeknik Darussalam Blokagung">
+<Layout title="Pengaturan | Politeknik Darussalam Blokagung"
+  description="Portal Pengaturan Politeknik Darussalam Blokagung"
+  keywords="Pengaturan Ringkas Politeknik Darussalam Blokagung"
+  author="Politeknik Darussalam Blokagung"
+  ogTitle="Pengaturan Ringkas Politeknik Darussalam Blokagung"
+  ogDescription="Portal Pengaturan Politeknik Darussalam Blokagung"
+  ogImage="/og.png"
+  ogUrl={Astro.url.pathname}
+  image="/og.png"
+  twitterTitle="Pengaturan Ringkas Politeknik Darussalam Blokagung"
+  twitterDescription="Portal Pengaturan Politeknik Darussalam Blokagung"
+  twitterImage="/og.png"
+>
   <SettingPage 
     client:load 
     initialMinimized={sidebarMinimized} 

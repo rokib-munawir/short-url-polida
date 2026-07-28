@@ -5,10 +5,23 @@ import UrlNotFound from "../../components/ui/urlNotFound";
 export const prerender = false;
 ---
 
-<Layout title="URL Not Found | Ringkas URL Polida">
-    <main>
-        <UrlNotFound client:load />
-    </main>
+<Layout
+  title="URL Not Found | Ringkas URL Polida"
+  description="URL Not Found"
+  keywords="URL Not Found"
+  author="Politeknik Darussalam Blokagung"
+  ogTitle="URL Not Found"
+  ogDescription="URL Not Found"
+  ogImage="/og.png"
+  ogUrl={Astro.url.pathname}
+  image="/og.png"
+  twitterTitle="URL Not Found"
+  twitterDescription="URL Not Found"
+  twitterImage="/og.png"
+>
+  <main>
+    <UrlNotFound client:load />
+  </main>
 </Layout>
 
 <style>
