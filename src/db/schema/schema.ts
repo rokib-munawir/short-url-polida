@@ -1,7 +1,5 @@
 import { mysqlTable, varchar, text, int, timestamp, mysqlEnum } from 'drizzle-orm/mysql-core';
-import { relations } from 'drizzle-orm';
 import { createId } from '@paralleldrive/cuid2';
-import { user } from './auth-schema';
 
 // --- URLS TABLE ---
 export const urls = mysqlTable('urls', {
@@ -42,25 +40,3 @@ export const settings = mysqlTable('settings', {
   deletedAt: timestamp('deleted_at'),
 });
 
-// --- RELATIONS ---
-export const urlsRelations = relations(urls, ({ one, many }) => ({
-  user: one(user, {
-    fields: [urls.userId],
-    references: [user.id],
-  }),
-  clicks: many(clicks),
-}));
-
-export const clicksRelations = relations(clicks, ({ one }) => ({
-  url: one(urls, {
-    fields: [clicks.urlId],
-    references: [urls.id],
-  }),
-}));
-
-export const settingsRelations = relations(settings, ({ one }) => ({
-  user: one(user, {
-    fields: [settings.userId],
-    references: [user.id],
-  }),
-}));
