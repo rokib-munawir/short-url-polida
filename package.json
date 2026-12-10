@@ -8,22 +8,24 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "start": "node ./dist/server/entry.mjs",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "db:migrate": "drizzle-kit migrate"
   },
   "dependencies": {
-    "@astrojs/node": "^10.0.6",
-    "@astrojs/react": "^5.0.4",
+    "@astrojs/node": "^11.1.15",
+    "@astrojs/react": "^7.1.9",
     "@tailwindcss/vite": "^4.2.2",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "astro": "^6.2.1",
+    "astro": "^7.4.14",
     "better-auth": "^1.5.6",
-    "dotenv": "^17.3.1",
+    "dotenv": "^17.4.2",
     "drizzle-cuid2": "^2.2.0",
     "drizzle-orm": "^0.45.1",
     "mysql2": "^3.20.0",
-    "nodemailer": "^8.0.4",
+    "nodemailer": "^10.6.3",
     "qrcode.react": "^4.2.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
@@ -35,7 +37,7 @@
     "tsx": "^4.21.0"
   },
   "overrides": {
-    "vite": "^7.3.1",
+    "vite": "^8.4.0",
     "esbuild": "^0.27.0",
     "@esbuild-kit/core-utils": "npm:tsx@4.21.0",
     "@esbuild-kit/esm-loader": "npm:tsx@4.21.0"

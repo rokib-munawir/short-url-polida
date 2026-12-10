@@ -7,60 +7,64 @@ const Author = Astro.props.author || "Politeknik Darussalam Blokagung";
 const Image = Astro.props.image || "/favicon.ico";
 const ogTitle = Astro.props.ogTitle || Title;
 const ogDescription = Astro.props.ogDescription || Description;
-const ogImage = Astro.props.ogImage || Image;
+const ogImage = Astro.props.ogImage || "/og.png";
 const ogUrl = Astro.props.ogUrl || Astro.url.pathname;
 
 // Read sidebar state from cookie for SSR support (Eliminates Flick)
-const sidebarMinimized = Astro.cookies.get('sidebar-minimized')?.value === 'true';
+const sidebarMinimized =
+  Astro.cookies.get("sidebar-minimized")?.value === "true";
 ---
 
 <!doctype html>
 <html lang="en" data-sidebar-minimized={sidebarMinimized ? "true" : undefined}>
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href={Image} />
-		<link rel="icon" href={Image} />
-		<meta name="generator" content={Astro.generator} />
-		<title>{Title}</title>
-		<meta name="description" content={Description} />
-		<meta name="keywords" content={Keywords} />
-		<meta name="author" content={Author} />
-		<meta property="og:title" content={ogTitle} />
-		<meta property="og:description" content={ogDescription} />
-		<meta property="og:image" content={ogImage} />
-		<meta property="og:url" content={ogUrl} />
-		<meta property="og:type" content="website" />
-		<meta property="og:site_name" content="Ringkas URL Polida Blokagung" />
-		<meta property="og:locale" content="id_ID" />
-		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content={ogTitle} />
-		<meta name="twitter:description" content={ogDescription} />
-		<meta name="twitter:image" content={ogImage} />
-		<meta name="twitter:site" content="@polidablokagung" />
-		<meta name="twitter:creator" content="@polidablokagung" />
-		
-		<script is:inline>
-			const theme = (() => {
-				if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-					return localStorage.getItem('theme');
-				}
-				if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-					return 'dark';
-				}
-				return 'light';
-			})();
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href={Image} />
+    <link rel="icon" href={Image} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{Title}</title>
+    <meta name="description" content={Description} />
+    <meta name="keywords" content={Keywords} />
+    <meta name="author" content={Author} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={ogUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ringkas URL Polida Blokagung" />
+    <meta property="og:locale" content="id_ID" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:site" content="@polidablokagung" />
+    <meta name="twitter:creator" content="@polidablokagung" />
 
-			if (theme === 'light') {
-				document.documentElement.classList.remove('dark');
-			} else {
-				document.documentElement.classList.add('dark');
-			}
+    <script is:inline>
+      const theme = (() => {
+        if (
+          typeof localStorage !== "undefined" &&
+          localStorage.getItem("theme")
+        ) {
+          return localStorage.getItem("theme");
+        }
+        if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          return "dark";
+        }
+        return "light";
+      })();
 
-			window.localStorage.setItem('theme', theme);
-		</script>
-	</head>
-	<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
-		<slot />
-	</body>
+      if (theme === "light") {
+        document.documentElement.classList.remove("dark");
+      } else {
+        document.documentElement.classList.add("dark");
+      }
+
+      window.localStorage.setItem("theme", theme);
+    </script>
+  </head>
+  <body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <slot />
+  </body>
 </html>
