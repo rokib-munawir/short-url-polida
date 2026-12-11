@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.1.0",
   "engines": {
-    "node": ">=26.0.0"
+    "node": ">=26.13.0"
   },
   "scripts": {
     "dev": "astro dev",
@@ -14,13 +14,12 @@
     "db:migrate": "drizzle-kit migrate"
   },
   "dependencies": {
-    "@astrojs/node": "^10.0.1",
-    "@astrojs/react": "^7.1.9",
-    "@astrojs/vercel": "^8.0.4",
+    "@astrojs/react": "^7.1.10",
+    "@astrojs/vercel": "^12.0.1",
     "@tailwindcss/vite": "^4.2.2",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "astro": "^5.15.9",
+    "astro": "^7.5.0",
     "better-auth": "^1.5.6",
     "dotenv": "^17.4.2",
     "drizzle-cuid2": "^2.2.0",
